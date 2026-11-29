@@ -14,7 +14,7 @@ export const WINTER_FINAL_LECTURE = {
   /** 회차가 여러 개라 묶음 페이지로 보냅니다 */
   href: "/winter-final",
   kind: "설명회" as const,
-  status: "접수중" as const,
+  status: "마감" as "접수중" | "접수예정" | "마감",
   targets: ["예비 고1", "예비 고2", "예비 고3"],
   title: "2027 윈터스쿨 확장 추가 모집 설명회",
   date: "2026.11.28(토) 오후 2시 · 11.29(일) 오후 1시 · 오후 4시",
