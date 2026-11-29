@@ -46,6 +46,9 @@ function withSuffix(html: string, sfx: string) {
   return out;
 }
 
+/** 설명회가 끝나 접수를 닫았습니다. 다시 열려면 false 로 */
+const CLOSED: boolean = true;
+
 export default function WinterFinalPage() {
   return (
     <main className="dn-body ev-page ev-view wf-page">
@@ -64,7 +67,7 @@ export default function WinterFinalPage() {
           </nav>
 
           <div className="ev-kv-badges">
-            <span className="ev-state ev-state-open">접수중</span>
+            <span className={`ev-state ev-state-${CLOSED ? "closed" : "open"}`}>{CLOSED ? "마감" : "접수중"}</span>
             <span className="ev-kind ev-kind-inv">설명회</span>
             {TARGETS.map((t) => (
               <span className="ev-badge ev-badge-inv" key={t}>{t}</span>
@@ -103,9 +106,15 @@ export default function WinterFinalPage() {
             </dl>
 
             <div className="ev-summary-act">
-              <a className="ev-book-btn" href="#reserve">예약하기</a>
+              {CLOSED ? (
+                <span className="ev-book-btn is-off">접수 마감</span>
+              ) : (
+                <a className="ev-book-btn" href="#reserve">예약하기</a>
+              )}
               <p className="ev-summary-help">
-                학년별로 회차가 다릅니다 · 정원이 차면 접수가 마감됩니다.
+                {CLOSED
+                  ? "다음 일정은 공지사항으로 안내드립니다."
+                  : "학년별로 회차가 다릅니다 · 정원이 차면 접수가 마감됩니다."}
               </p>
             </div>
           </div>
@@ -155,6 +164,16 @@ export default function WinterFinalPage() {
 
           {/* ── 우측 — 예약 신청서 (회차를 누르면 그 자리에서 펼쳐집니다) ── */}
           <aside className="ev-aside">
+            {CLOSED ? (
+              <div className="ev-aside-card ev-aside-closed" id="reserve">
+                <span className="ev-state ev-state-closed">마감</span>
+                <h3 className="ev-aside-title">접수가 마감되었습니다</h3>
+                <p className="ev-aside-desc">
+                  다음 일정은 공지사항으로 안내드립니다.
+                </p>
+                <Link className="ev-book-btn ev-book-btn-full" href="/event">다른 일정 보기</Link>
+              </div>
+            ) : (
             <div className="ev-aside-card wf-pick" id="reserve">
               <span className="ev-state ev-state-open">접수중</span>
               <h3 className="ev-aside-title">예약 신청서</h3>
@@ -208,6 +227,7 @@ export default function WinterFinalPage() {
                 문의 <a href={`tel:${TEL.replace(/[^0-9]/g, "")}`}>{TEL}</a>
               </p>
             </div>
+            )}
           </aside>
         </div>
       </section>
@@ -220,7 +240,11 @@ export default function WinterFinalPage() {
           <b>11.28(토) · 11.29(일)</b>
           <em>학년별 회차</em>
         </span>
-        <a className="ev-book-btn" href="#reserve">예약하기</a>
+        {CLOSED ? (
+          <span className="ev-book-btn is-off">접수 마감</span>
+        ) : (
+          <a className="ev-book-btn" href="#reserve">예약하기</a>
+        )}
       </div>
 
       <div dangerouslySetInnerHTML={{ __html: quickMenuMarkup }} />

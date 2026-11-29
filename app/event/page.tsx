@@ -54,7 +54,7 @@ export default async function EventListPage() {
       /* 2027 윈터스쿨 확장 추가 모집 설명회 — 학년별 3회차 (/winter-final)
          회차 3개는 lib/hiddenEvents.ts 에서 목록에 안 뜨게 해 두었습니다 */
       show: true,
-      status: "접수중",
+      status: "마감",
       href: "/winter-final",
       targets: WF_TARGETS,
       title: WF_HERO.title,
