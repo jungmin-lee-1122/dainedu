@@ -34,8 +34,8 @@ const PLAN_BY_NAME: Record<string, TeacherPlan> = {
   송지승: {
     dir: "songjiseung",
     pages: 6,
-    title: "2027 수능 · 내신 연간 커리큘럼",
-    desc: "Season #01~#04 월별 진행 과정과 주간 관리 시스템을 담았습니다.",
+    title: "2028 수능 영어 MASTER PLAN",
+    desc: "MASTER PLAN 00~FINAL 주차별 커리큘럼과 주간 관리 시스템을 담았습니다.",
   },
   /* 김기수 — 계획서 원본이 아니라 SYNERGY(신어지) 모의고사 포스터 1장입니다.
      상세페이지 맨 아래에 접어 두고, 누르면 펼쳐집니다. */
