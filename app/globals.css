@@ -5305,3 +5305,37 @@ a.pw-flow-in:hover{background:rgba(255,255,255,.1);border-color:rgba(192,153,79,
     margin-top:3px;padding:11px 18px;border-radius:999px;
     border:1px solid rgba(192,153,79,.5);background:rgba(192,153,79,.1)}
 }
+
+/* ══════════════════════════════════════════════════════
+   강사 상세 — 연간 계획서 영상 띠 (tv-)
+   프로필과 연간 계획서 사이. 영상 목록은 lib/teacherFilm.ts
+   ══════════════════════════════════════════════════════ */
+.tv-band{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:44px;align-items:center;
+  margin:44px 0 0;padding:36px 40px;border-radius:22px;background:#10192E;color:#fff}
+.tv-kicker{margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.2em;color:#E7CE9A}
+.tv-band h3{margin:0 0 12px;font-size:clamp(22px,2.5vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.32;color:#fff}
+.tv-band-sub{margin:0 0 22px;font-size:14px;color:rgba(255,255,255,.62)}
+.tv-band-link{display:inline-flex;align-items:center;gap:6px;padding-bottom:3px;border-bottom:1px solid rgba(231,206,154,.6);
+  font-size:13.5px;font-weight:700;color:#E7CE9A;text-decoration:none}
+.tv-band-link:hover{border-bottom-color:#E7CE9A}
+.tv-frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;container-type:inline-size}
+.tv-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.tv-cover{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;padding:0;margin:0;
+  background:#000;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tv-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tv-play{position:absolute;left:50%;top:50%;width:clamp(52px,13cqw,76px);aspect-ratio:1;transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.95);
+  box-shadow:0 10px 26px -10px rgba(0,0,0,.6);transition:transform .25s ease}
+.tv-play svg{width:38%;height:38%;margin-left:6%;fill:#10192E}
+.tv-cover:hover .tv-play{transform:translate(-50%,-50%) scale(1.06)}
+.tv-cover:focus-visible{outline:2px solid #C0994F;outline-offset:-4px}
+@media(max-width:860px){
+  .tv-band{grid-template-columns:1fr;gap:18px;margin-top:32px;padding:14px 14px 24px;border-radius:18px}
+  .tv-band-video{order:-1}
+  .tv-band-copy{padding:0 6px}
+  .tv-band h3{font-size:21px}
+  .tv-band h3 br{display:none}
+  .tv-band-sub{margin-bottom:16px;font-size:13px}
+  .tv-frame{border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){.tv-play{transition:none}}

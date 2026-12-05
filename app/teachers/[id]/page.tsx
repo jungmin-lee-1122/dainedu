@@ -15,6 +15,8 @@ import { facultyVideo } from "@/lib/facultyVideo";
 import { facultyPose, facultyAnimDir, animPath, poseVars } from "@/lib/facultyAnim";
 import { sloganOf } from "@/lib/teacherSlogan";
 import { teacherPlan, planPage } from "@/lib/teacherPlan";
+import { teacherFilm } from "@/lib/teacherFilm";
+import TeacherFilm from "./TeacherFilm";
 import { planDocByName } from "@/lib/planDoc";
 import { planDocStyles } from "@/lib/planDocStyles";
 import { resumeStyles } from "@/lib/resumeStyles";
@@ -65,6 +67,8 @@ export default async function TeacherDetailPage({
      둘 다 없으면 섹션이 통째로 빠집니다. */
   const planDoc = planDocByName(current.name);
   const plan = teacherPlan(current.name);
+  /* 연간 계획서 영상 — 있는 분만 (lib/teacherFilm.ts) */
+  const film = current.revealed ? teacherFilm(current.name) : null;
   const group = activeSubject === "전체"
     ? teachers
     : teachers.filter((teacher) => teacher.subject === activeSubject);
@@ -259,6 +263,16 @@ export default async function TeacherDetailPage({
               </div>
             </div>
           </section>
+
+          {/* ── 연간 계획서 영상 ── 프로필과 계획서 사이의 남색 띠 */}
+          {film && (
+            <TeacherFilm
+              key={current.id}
+              film={film}
+              name={current.name}
+              hasPlan={Boolean(planDoc || plan)}
+            />
+          )}
 
           {/* ── 연간 계획서 ── 큰 애니메이션 바로 아래에 붙습니다.
               공통 서식(HTML)을 먼저 보여 주고, 선생님이 주신 원본 PDF 이미지는
