@@ -90,7 +90,6 @@ export const landingMarkup = `
                링크를 걸 때는 <div class="dn-poster-sl"> 를 <a href="..."> 로 바꾸면 됩니다. -->
           <div class="dn-poster dn-poster-roll" id="dnPosterRoll">
             <a class="dn-poster-sl is-on" href="/jaesu-seminar"><picture><source media="(max-width:900px)" srcset="/poster-jaesu-sem-m.jpg"/><img src="/poster-jaesu-sem.jpg" alt="2028 재수선행반 설명회 — 달라진 수능에 맞춘 재도전의 시작 · 1차 12월 5일(토) 오후 2시 · 2차 12월 12일(토) 오후 2시 · 다인에듀 동탄 6층 본관 · 2028학년도 수능 재도전 수험생 대상"/></picture></a>
-            <a class="dn-poster-sl" href="/events/event-mx2ya0vlxhu2"><picture><source media="(max-width:900px)" srcset="/poster-math-1205-m.jpg"/><img src="/poster-math-1205.jpg" alt="다인에듀 수학 설명회 — 낯선 문제도 풀게 만드는 수학 설명회 · 12월 5일(토) 오후 6시 30분 · 다인에듀 동탄 6층 본관 · 연사 임종희 부원장"/></picture></a>
             <a class="dn-poster-sl" href="/events/event-mwauzxcvlm73"><picture><source media="(max-width:900px)" srcset="/poster-jeongsi-m.jpg"/><img src="/poster-jeongsi.jpg" alt="2027 정시 지원전략 설명회 — 12월 19일(토) 오후 2시 · 동탄 롯데시네마 3관 · 2027학년도 수험생 및 학부모 대상 · 강연 이해웅 소장 ((주)타임교육 입시전략연구소장)"/></picture></a>
             <a class="dn-poster-sl" href="/jaesu-2028"><picture><source media="(max-width:900px)" srcset="/poster-jaesu-m.jpg"/><img src="/poster-jaesu.jpg" alt="2028 재수선행반 — 다시 시작하는 공부, 이번에는 더 분명하게 · 개강일자 2027.01.04(월) · 기본기 보완 · 1:1 수학 책임담임 · 학습·생활 관리"/></picture></a>
             <a class="dn-poster-sl" href="/pre-winter"><picture><source media="(max-width:900px)" srcset="/poster-pre-go1-m.jpg"/><img src="/poster-pre-go1.jpg" alt="예비고1을 위한 PRE WINTER SCHOOL — 다인에듀 동탄점"/></picture></a>
@@ -107,7 +106,6 @@ export const landingMarkup = `
                 <button type="button" data-go="2" aria-label="3번 포스터"></button>
                 <button type="button" data-go="3" aria-label="4번 포스터"></button>
                 <button type="button" data-go="4" aria-label="5번 포스터"></button>
-                <button type="button" data-go="5" aria-label="6번 포스터"></button>
               </span>
               <button class="dn-poster-arrow" type="button" data-dir="next" aria-label="다음 포스터">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>

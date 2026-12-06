@@ -8,6 +8,7 @@ import { listContentsCached as listContents } from "./cache";
 import { subjects, teachers as seedTeachers, type Teacher } from "@/app/teachers/teachersData";
 import { courses as seedCourses, scheduleTabs, type Course } from "@/app/schedule/scheduleData";
 import { events as seedEvents, type DainEvent } from "@/app/event/eventData";
+import { isClosedEvent } from "@/lib/closedEvents";
 
 export { subjects, scheduleTabs };
 
@@ -102,7 +103,8 @@ export async function getEvents(): Promise<DainEvent[]> {
 
   return rows.map((r) => {
     const d = r.data;
-    const status = String(d.status ?? "접수중");
+    /* 끝난 설명회는 관리자 상태와 상관없이 "마감" (lib/closedEvents.ts) */
+    const status = isClosedEvent(r.id) ? "마감" : String(d.status ?? "접수중");
     return {
       id: r.id,
       kind: (String(d.kind ?? "설명회") as DainEvent["kind"]),
