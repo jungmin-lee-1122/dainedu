@@ -181,6 +181,11 @@ export const planDocStyles = `
 .pl-week strong{display:block;margin-bottom:8px;font-size:20px;font-weight:900;
   letter-spacing:-.035em;color:var(--pl-deep)}
 .pl-week p{margin:0;font-size:12.5px;line-height:1.7;color:var(--pl-mut);word-break:keep-all}
+/* 수업의 특징 — 같은 카드를 쓰되 제목을 한 단계 낮추고 설명 글을 키웁니다 */
+.pl-feature .pl-weekly{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pl-feature .pl-week{border-top:2px solid var(--pl-gold)}
+.pl-feature .pl-week strong{margin-bottom:10px;font-size:17px;font-weight:800}
+.pl-feature .pl-week p{font-size:13.5px;line-height:1.8;color:#5A6273}
 
 /* ── ④ 관리·피드백 ── */
 .pl-care{margin:0;padding:0;list-style:none;overflow:hidden;

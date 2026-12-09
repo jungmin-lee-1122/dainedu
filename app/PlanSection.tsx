@@ -28,6 +28,8 @@ export default function PlanSection({
   showTitle?: boolean;
 }) {
   const cols = doc.roadmap.months.length;
+  /* 칸 번호 — "수업의 특징" 이 있는 선생님은 그 뒤 번호가 하나씩 밀립니다 */
+  const no = (n: number) => String(doc.feature && n >= 4 ? n + 1 : n).padStart(2, "0");
   const grid = { gridTemplateColumns: `116px repeat(${cols}, minmax(0,1fr))` };
 
   return (
@@ -166,9 +168,27 @@ export default function PlanSection({
         </div>
       </section>
 
+      {/* ── (선택) 수업의 특징 — 자료에 있는 선생님만 ── */}
+      {doc.feature && (
+        <section className="pl-sec pl-feature">
+          <p className="pl-sec-no"><b>04</b><s aria-hidden="true" />{doc.feature.en}</p>
+          <h3 className="pl-h2">{doc.feature.title}</h3>
+          <p className="pl-lead">{doc.feature.lead}</p>
+
+          <div className="pl-weekly">
+            {doc.feature.items.map((f) => (
+              <div className="pl-week" key={f.label}>
+                <strong>{f.label}</strong>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ── 04 관리 · 피드백 ── */}
       <section className="pl-sec">
-        <p className="pl-sec-no"><b>04</b><s aria-hidden="true" />{doc.heads?.care?.en ?? "CARE & FEEDBACK"}</p>
+        <p className="pl-sec-no"><b>{no(4)}</b><s aria-hidden="true" />{doc.heads?.care?.en ?? "CARE & FEEDBACK"}</p>
         <h3 className="pl-h2">{doc.heads?.care?.title ?? "관리 · 피드백"}</h3>
         <p className="pl-lead">
           {doc.heads?.care?.lead ?? "결석 보강부터 상담까지, 수업 밖에서 챙기는 것들입니다."}
@@ -191,7 +211,7 @@ export default function PlanSection({
 
       {/* ── 05 안내 ── */}
       <section className="pl-sec">
-        <p className="pl-sec-no"><b>05</b><s aria-hidden="true" />NOTICE</p>
+        <p className="pl-sec-no"><b>{no(5)}</b><s aria-hidden="true" />NOTICE</p>
         <h3 className="pl-h2">안내 사항</h3>
         <ul className="pl-notes">
           {doc.notes.map((n) => <li key={n}>{n}</li>)}
