@@ -9,7 +9,7 @@ export const JAESU_SEMINAR_LECTURE = {
   id: "jaesu-seminar",
   href: "/jaesu-seminar",
   kind: "설명회" as const,
-  status: "접수중" as const,
+  status: "마감" as "접수중" | "접수예정" | "마감",
   targets: ["재도전 수험생", "학부모"],
   title: "2028 재수선행반 설명회",
   date: "1차 12.5(토) 오후 2시 · 2차 12.12(토) 오후 2시",

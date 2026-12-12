@@ -67,7 +67,7 @@ export default async function EventListPage() {
     {
       /* 2028 재수선행반 설명회 — 1차 · 2차 (/jaesu-seminar) */
       show: true,
-      status: "접수중",
+      status: "마감",
       href: "/jaesu-seminar",
       targets: JS_TARGETS,
       title: JS_HERO.title,

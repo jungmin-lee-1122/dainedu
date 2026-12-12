@@ -89,9 +89,12 @@ export default async function ClavisPage() {
   /* N수관이라 정시 지원전략 설명회를 맨 앞에 둡니다 (2026.11.19 요청).
      고르는 규칙은 lib/lectureOrder.ts — 마감된 설명회는 뒤로 갑니다. */
   /* 재수선행반 설명회를 맨 앞에, 그다음 정시 지원전략 설명회 (2026.11.26 요청) */
+  /* 재수선행반 설명회는 끝나서 마감(2026.12.12) — 접수 중인 설명회가 먼저 보입니다 */
+  const picked = pickLectures(events, { first: "event-mwauzxcvlm73" });
   const lectures = [
+    ...picked.filter((l) => l.status !== "마감"),
     JAESU_SEMINAR_LECTURE,
-    ...pickLectures(events, { first: "event-mwauzxcvlm73" }),
+    ...picked.filter((l) => l.status === "마감"),
   ].slice(0, 2);
 
   return (
