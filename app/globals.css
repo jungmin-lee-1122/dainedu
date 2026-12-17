@@ -4476,6 +4476,9 @@ select.ad-input{appearance:none;-webkit-appearance:none;cursor:pointer;padding-r
 /* 양철훈 전용 — 원본에서 세로로 잘린 오른쪽 어깨선만 흐립니다 */
 .hx-norm.hx-fade-r{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 7%);
                            mask-image:linear-gradient(270deg,transparent 0,#000 7%)}
+/* 윤재웅 전용 — 첫 장면에서 왼팔이 캔버스 왼쪽 끝에 닿아 왼쪽만 흐립니다 */
+.hx-norm.hx-fade-l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%);
+                           mask-image:linear-gradient(90deg,transparent 0,#000 7%)}
 
 /* 정지 사진 — 영상이 없는 강사는 이것만 보입니다.
    영상이 있으면 가려 두었다가, "움직임 줄이기" 설정일 때 대신 나옵니다. */

@@ -144,7 +144,7 @@ export default async function TeacherDetailPage({
                    source 순서는 반드시 mov → webm (사파리가 webm 투명을 못 그립니다) */
                 <div className="hx-stage">
                   <div
-                    className={`hx-norm${hero.fadeR ? " hx-fade-r" : ""}`}
+                    className={`hx-norm${hero.fadeR ? " hx-fade-r" : ""}${hero.fadeL ? " hx-fade-l" : ""}`}
                     style={poseVars(hero) as CSSProperties}
                   >
                     {animDir && (
