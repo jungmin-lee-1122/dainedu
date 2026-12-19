@@ -7,12 +7,7 @@
 /** 1) 메인 롤링 배너 (탭 + 자동재생) */
 export const heroSlides = [
 
-  {
-    tab: "정시 지원전략 설명회",
-    img: "/clavis/sem-jeongsi.jpg",
-    href: "/events/event-mwauzxcvlm73",
-    alt: "2027 정시 지원전략 설명회 — 12월 19일(토) 오후 2시 · 동탄 롯데시네마 3관 · 2027학년도 수험생 및 학부모 대상 · 강연 이해웅 소장 ((주)타임교육 입시전략연구소장)",
-  },
+
   {
     tab: "2028 재수선행반",
     img: "/clavis/jaesu.jpg",

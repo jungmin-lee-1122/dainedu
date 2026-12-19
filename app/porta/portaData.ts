@@ -16,12 +16,7 @@ export const heroSlides = [
     alt: "2027 입시설명회 — 2026.09.20(일) 14:00 롯데백화점 동탄점 7F 수퍼플렉스관",
   },
   */
-  {
-    tab: "정시 지원전략 설명회",
-    img: "/porta/sem-jeongsi.jpg",
-    href: "/events/event-mwauzxcvlm73",
-    alt: "2027 정시 지원전략 설명회 — 12월 19일(토) 오후 2시 · 동탄 롯데시네마 3관 · 2027학년도 수험생 및 학부모 대상 · 강연 이해웅 소장 ((주)타임교육 입시전략연구소장)",
-  },
+
   {
     tab: "PRE 윈터스쿨",
     img: "/porta/pre-go1.jpg",

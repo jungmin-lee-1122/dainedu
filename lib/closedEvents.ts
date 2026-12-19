@@ -10,6 +10,8 @@
 export const CLOSED_EVENT_IDS = new Set<string>([
   /* 다인에듀 수학 설명회 — 2026.12.05(토) 18:30 */
   "event-mx2ya0vlxhu2",
+  /* 2027 정시 지원 전략 설명회 — 2026.12.19(토) 14:00 */
+  "event-mwauzxcvlm73",
 ]);
 
 export function isClosedEvent(id: string) {
