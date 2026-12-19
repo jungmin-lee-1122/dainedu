@@ -19,6 +19,12 @@ import {
   TARGETS as JS_TARGETS,
   PLACE as JS_PLACE,
 } from "../jaesu-seminar/jaesuSeminarData";
+import {
+  hero as J27_HERO,
+  TARGETS as J27_TARGETS,
+  PLACE as J27_PLACE,
+  CAPACITY as J27_CAPACITY,
+} from "../jaesu-seminar-1227/seminarData";
 
 // 60초마다 새로 만들어 둡니다. 관리자에서 고치면 즉시 반영됩니다.
 export const revalidate = 60;
@@ -50,6 +56,18 @@ export default async function EventListPage() {
     capacity: string;
   };
   const MANUAL: Manual[] = [
+    {
+      /* 2028 재수선행반 설명회 — 12/27(일) (/jaesu-seminar-1227) */
+      show: true,
+      status: "접수중",
+      href: "/jaesu-seminar-1227",
+      targets: J27_TARGETS,
+      title: J27_HERO.title,
+      lead: J27_HERO.lead,
+      date: "2026.12.27(일) 오후 2시",
+      place: J27_PLACE,
+      capacity: J27_CAPACITY,
+    },
     {
       /* 2027 윈터스쿨 확장 추가 모집 설명회 — 학년별 3회차 (/winter-final)
          회차 3개는 lib/hiddenEvents.ts 에서 목록에 안 뜨게 해 두었습니다 */

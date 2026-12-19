@@ -16,7 +16,7 @@ import {
 } from "./clavisData";
 import { getClips, getTeachers, getEvents } from "@/lib/content";
 import { pickLectures } from "@/lib/lectureOrder";
-import { JAESU_SEMINAR_LECTURE } from "@/lib/jaesuSeminarLecture";
+import { JAESU_SEMINAR_LECTURE, JAESU_SEMINAR_1227_LECTURE } from "@/lib/jaesuSeminarLecture";
 import { getVisiblePosts } from "@/lib/blog";
 
 /** 여러 형태의 날짜 문구에서 "월.일 / 요일 · 시각" 을 뽑아냅니다.
@@ -91,7 +91,9 @@ export default async function ClavisPage() {
   /* 재수선행반 설명회를 맨 앞에, 그다음 정시 지원전략 설명회 (2026.11.26 요청) */
   /* 재수선행반 설명회는 끝나서 마감(2026.12.12) — 접수 중인 설명회가 먼저 보입니다 */
   const picked = pickLectures(events, { first: "event-mwauzxcvlm73" });
+  /* 12/27 재수선행반 설명회를 맨 앞에 (2026.12.19) */
   const lectures = [
+    JAESU_SEMINAR_1227_LECTURE,
     ...picked.filter((l) => l.status !== "마감"),
     JAESU_SEMINAR_LECTURE,
     ...picked.filter((l) => l.status === "마감"),

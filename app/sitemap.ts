@@ -24,6 +24,7 @@ const PAGES: [string, number, "daily" | "weekly" | "monthly"][] = [
   ["/notices", 0.7, "daily"],
   ["/event", 0.7, "daily"],
   ["/jaesu-seminar", 0.7, "weekly"],
+  ["/jaesu-seminar-1227", 0.7, "weekly"],
   ["/archive", 0.7, "daily"],
   ["/consult", 0.7, "monthly"],
 ];

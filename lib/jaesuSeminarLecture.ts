@@ -16,3 +16,16 @@ export const JAESU_SEMINAR_LECTURE = {
   startAt: "2026-12-05 14:00",
   place: "다인에듀 동탄 6층 본관",
 };
+
+/** 12/27(일) 재수선행반 설명회 — /jaesu-seminar-1227 */
+export const JAESU_SEMINAR_1227_LECTURE = {
+  id: "jaesu-seminar-1227",
+  href: "/jaesu-seminar-1227",
+  kind: "설명회" as const,
+  status: "접수중" as "접수중" | "접수예정" | "마감",
+  targets: ["재도전 수험생", "학부모"],
+  title: "2028 재수선행반 설명회 — 한 번 더, 이번엔 제대로",
+  date: "2026.12.27(일) 오후 2시",
+  startAt: "2026-12-27 14:00",
+  place: "다인에듀 동탄 6층 본관",
+};
