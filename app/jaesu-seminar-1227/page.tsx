@@ -1,9 +1,9 @@
 // ═══════════════════════════════════════════════════════════
-//  /jaesu-seminar-1227  —  2028 재수선행반 설명회 (12/27 일요일)
+//  /jaesu-seminar-1227  —  2028 재수선행반 설명회 (1차 12/27 · 2차 1/2, 일요일)
 //
 //  12/5 · 12/12 설명회(/jaesu-seminar)와 같은 화면 틀 · 같은 신청서입니다.
 //  보내는 항목과 주소(/api/reserve)가 같아 같은 구글 시트에 쌓이고,
-//  eventId(event-jaesu-1227)로 구분됩니다.
+//  eventId(1차 event-jaesu-1227 · 2차 event-jaesu-0102)로 구분됩니다.
 //  글 · 일시 · 정원은 전부 seminarData.ts 에 있습니다.
 // ═══════════════════════════════════════════════════════════
 import Script from "next/script";
@@ -18,9 +18,9 @@ import { winterFinalScript } from "../winter-final/winterFinalScript";
 import { hero, intro, program, ROUNDS, notice, PLACE, TEL, TARGETS, CAPACITY } from "./seminarData";
 
 export const metadata: Metadata = {
-  title: "2028 재수선행반 설명회 (12/27) — 다인에듀 동탄점",
+  title: "2028 재수선행반 설명회 (12/27 · 1/2) — 다인에듀 동탄점",
   description:
-    "한 번 더, 이번엔 제대로. 2026년 12월 27일(일) 오후 2시 · 다인에듀 동탄 6층 본관 · 2028학년도 수능 재도전 수험생 및 학부모 대상.",
+    "한 번 더, 이번엔 제대로. 1차 2026년 12월 27일(일) 오후 2시 · 2차 2027년 1월 2일(일) 오후 2시 · 다인에듀 동탄 6층 본관 · 2028학년도 수능 재도전 수험생 및 학부모 대상.",
 };
 
 /** 한 페이지에 폼이 2개 — 겹치지 않게 id 에만 회차 꼬리표를 붙입니다(name 은 그대로) */
@@ -81,7 +81,7 @@ export default function JaesuSeminar1227Page() {
             <dl className="ev-summary-grid">
               <div>
                 <dt>일시</dt>
-                <dd>2026.12.27(일) 오후 2시</dd>
+                <dd>1차 12.27(일) 오후 2시 · 2차 1.2(일) 오후 2시</dd>
               </div>
               <div>
                 <dt>대상</dt>
@@ -106,7 +106,7 @@ export default function JaesuSeminar1227Page() {
               <p className="ev-summary-help">
                 {CLOSED
                   ? "다음 일정은 공지사항으로 안내드립니다."
-                  : "사전 예약제 · 정원이 차면 접수가 마감됩니다."}
+                  : "1차 · 2차 중 편한 날짜를 고르세요 · 정원이 차면 접수가 마감됩니다."}
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function JaesuSeminar1227Page() {
             {/* 진행 순서 — 잠시 숨겨 두었습니다. 다시 보이게 하려면 위 SHOW_PROGRAM 을 true 로 */}
             {SHOW_PROGRAM && (
             <div className="ev-block">
-              <h2 className="ev-h2">진행 순서 </h2>
+              <h2 className="ev-h2">진행 순서 <small style={{ fontSize: ".62em", fontWeight: 600, color: "#8A8F98" }}>1차 · 2차 동일</small></h2>
               <ol className="ev-program">
                 {program.map((p) => (
                   <li key={p.time}>
@@ -172,7 +172,7 @@ export default function JaesuSeminar1227Page() {
               <span className="ev-state ev-state-open">접수중</span>
               <h3 className="ev-aside-title">예약 신청서</h3>
               <p className="ev-aside-desc wf-warn">
-                ※ 2026년 12월 27일(일) 오후 2시 · 사전 예약제로 운영합니다.
+                ※ 1차와 2차는 같은 내용입니다. 편한 날짜를 골라 신청해 주세요.
               </p>
 
               <div className="wf-rounds">
@@ -203,7 +203,7 @@ export default function JaesuSeminar1227Page() {
                             reserveModalMarkup({
                               id: r.eventId,
                               title: `${hero.short} — ${r.name}`,
-                              date: `2026.${r.day} ${r.time}`,
+                              date: `${r.year}.${r.day} ${r.time}`,
                               targets: "2028학년도 수능 재도전 수험생 및 학부모",
                               place: PLACE,
                             }),
@@ -230,8 +230,8 @@ export default function JaesuSeminar1227Page() {
       {/* 모바일 하단 고정 버튼 */}
       <div className="ev-fixcta">
         <span className="ev-fixcta-info">
-          <b>12.27(일) 오후 2시</b>
-          <em>{CAPACITY}</em>
+          <b>12.27(일) · 1.2(일)</b>
+          <em>오후 2시 · 1차 · 2차</em>
         </span>
         {CLOSED ? (
           <span className="ev-book-btn is-off">접수 마감</span>
