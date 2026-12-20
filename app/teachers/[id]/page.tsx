@@ -16,6 +16,7 @@ import { facultyPose, facultyAnimDir, animPath, poseVars } from "@/lib/facultyAn
 import { sloganOf } from "@/lib/teacherSlogan";
 import { teacherPlan, planPage } from "@/lib/teacherPlan";
 import { teacherFilm } from "@/lib/teacherFilm";
+import { splitCareer } from "@/lib/careerSplit";
 import TeacherFilm from "./TeacherFilm";
 import { planDocByName } from "@/lib/planDoc";
 import { planDocStyles } from "@/lib/planDocStyles";
@@ -69,6 +70,12 @@ export default async function TeacherDetailPage({
   const plan = teacherPlan(current.name);
   /* 연간 계획서 영상 — 있는 분만 (lib/teacherFilm.ts) */
   const film = current.revealed ? teacherFilm(current.name) : null;
+  /* 약력 — 연간 계획서 자료(planDoc)에 정리된 값이 있으면 그것을, 없으면
+     관리자 약력을 현) / 전) / 학교로 나눠 씁니다 (lib/careerSplit.ts) */
+  const split = splitCareer(current.career, current.school);
+  const eduList = planDoc?.edu?.length ? planDoc.edu : split.edu;
+  const nowList = planDoc?.careerNow?.length ? planDoc.careerNow : split.now;
+  const pastList = planDoc?.careerNow?.length ? planDoc.careerPast ?? [] : split.past;
   const group = activeSubject === "전체"
     ? teachers
     : teachers.filter((teacher) => teacher.subject === activeSubject);
@@ -219,26 +226,27 @@ export default async function TeacherDetailPage({
               <div className="rs-rule" aria-hidden="true" />
 
               <div className="rs-cols">
-                {planDoc?.edu && planDoc.edu.length > 0 && (
+                {eduList.length > 0 && (
                   <div className="rs-col">
                     <h3>EDUCATION</h3>
                     <ul>
-                      {planDoc.edu.map((v) => <li key={v}>{v}</li>)}
+                      {eduList.map((v) => <li key={v}>{v}</li>)}
                     </ul>
                   </div>
                 )}
-                {(planDoc?.careerNow?.length || current.career.length) > 0 && (
+                {(nowList.length > 0 || pastList.length > 0) && (
                   <div className="rs-col">
                     <h3>CAREER</h3>
-                    <ul>
-                      {(planDoc?.careerNow?.length ? planDoc.careerNow : current.career)
-                        .map((v) => <li key={v}>{v}</li>)}
-                    </ul>
-                    {planDoc?.careerPast && planDoc.careerPast.length > 0 && (
+                    {nowList.length > 0 && (
+                      <ul>
+                        {nowList.map((v) => <li key={v}>{v}</li>)}
+                      </ul>
+                    )}
+                    {pastList.length > 0 && (
                       <>
                         <p className="rs-col-div">PREVIOUS</p>
                         <ul>
-                          {planDoc.careerPast.map((v) => (
+                          {pastList.map((v) => (
                             <li className="is-past" key={v}>{v}</li>
                           ))}
                         </ul>
