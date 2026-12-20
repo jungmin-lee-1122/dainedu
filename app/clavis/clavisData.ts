@@ -6,6 +6,12 @@
 
 /** 1) 메인 롤링 배너 (탭 + 자동재생) */
 export const heroSlides = [
+  {
+    tab: "재수선행반 설명회",
+    img: "/clavis/jaesu-sem-1227.jpg",
+    href: "/jaesu-seminar-1227",
+    alt: "2028 재수선행반 설명회 — 재도전의 시작, RE:START · 1차 12월 27일(일) 오후 2시 · 2차 1월 2일(토) 오후 2시",
+  },
 
 
   {
