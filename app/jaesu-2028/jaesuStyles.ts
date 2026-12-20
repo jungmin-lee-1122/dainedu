@@ -441,6 +441,21 @@ export const jaesuStyles = `
 .jp-secnav-in .jp-secnav-cta{margin-left:auto;padding:7px 16px;border:1px solid var(--gold);border-radius:3px;
   font-size:14px;color:var(--ink);transition:background .25s}
 .jp-secnav-in .jp-secnav-cta:hover{background:#faf4e7}
+/* 브로셔 PDF — 모집 안내 버튼 바로 앞 (윈터스쿨 상세의 PDF 버튼과 같은 역할) */
+.jp-secnav-in .jp-secnav-pdf{display:inline-flex;align-items:center;gap:6px;background:var(--navy);border-color:var(--navy);color:#fff}
+.jp-secnav-in .jp-secnav-pdf:hover{background:#243957;color:#fff}
+.jp-secnav-in .jp-secnav-pdf svg{width:15px;height:15px}
+.jp-secnav-in .jp-secnav-pdf + .jp-secnav-cta{margin-left:-18px}
+/* 모집 안내 상자 — 브로셔 바로보기 · 내려받기 */
+.jp-doc{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.jp-doc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;
+  border:1px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font-size:14.5px;font-weight:700;
+  transition:border-color .2s,transform .2s}
+.jp-doc-btn i{font-style:normal;color:var(--gold)}
+.jp-doc-btn:hover{transform:translateY(-1px)}
+.jp-doc-line{border-color:var(--line);color:#43516a}
+.jp-doc-line:hover{border-color:var(--gold)}
+@media(max-width:600px){.jp-doc{grid-template-columns:1fr}.jp-doc-btn{font-size:14px}}
 
 /* ── 다듬기 ── */
 .jp-subject-tabs button{transition:background .25s,color .25s}
