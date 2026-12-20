@@ -57,14 +57,14 @@ export default async function EventListPage() {
   };
   const MANUAL: Manual[] = [
     {
-      /* 2028 재수선행반 설명회 — 1차 12/27(일) · 2차 1/2(일) (/jaesu-seminar-1227) */
+      /* 2028 재수선행반 설명회 — 1차 12/27(일) · 2차 1/2(토) (/jaesu-seminar-1227) */
       show: true,
       status: "접수중",
       href: "/jaesu-seminar-1227",
       targets: J27_TARGETS,
       title: J27_HERO.title,
       lead: J27_HERO.lead,
-      date: "1차 12.27(일) 오후 2시 · 2차 1.2(일) 오후 2시",
+      date: "1차 12.27(일) 오후 2시 · 2차 1.2(토) 오후 2시",
       place: J27_PLACE,
       capacity: J27_CAPACITY,
     },

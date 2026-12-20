@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════
-//  /jaesu-seminar-1227  —  2028 재수선행반 설명회 (1차 12/27 · 2차 1/2, 일요일)
+//  /jaesu-seminar-1227  —  2028 재수선행반 설명회 (1차 12/27 일 · 2차 1/2 토)
 //
 //  12/5 · 12/12 설명회(/jaesu-seminar)와 같은 화면 틀 · 같은 신청서입니다.
 //  보내는 항목과 주소(/api/reserve)가 같아 같은 구글 시트에 쌓이고,
@@ -20,7 +20,7 @@ import { hero, intro, program, ROUNDS, notice, PLACE, TEL, TARGETS, CAPACITY } f
 export const metadata: Metadata = {
   title: "2028 재수선행반 설명회 (12/27 · 1/2) — 다인에듀 동탄점",
   description:
-    "한 번 더, 이번엔 제대로. 1차 2026년 12월 27일(일) 오후 2시 · 2차 2027년 1월 2일(일) 오후 2시 · 다인에듀 동탄 6층 본관 · 2028학년도 수능 재도전 수험생 및 학부모 대상.",
+    "한 번 더, 이번엔 제대로. 1차 2026년 12월 27일(일) 오후 2시 · 2차 2027년 1월 2일(토) 오후 2시 · 다인에듀 동탄 6층 본관 · 2028학년도 수능 재도전 수험생 및 학부모 대상.",
 };
 
 /** 한 페이지에 폼이 2개 — 겹치지 않게 id 에만 회차 꼬리표를 붙입니다(name 은 그대로) */
@@ -81,7 +81,7 @@ export default function JaesuSeminar1227Page() {
             <dl className="ev-summary-grid">
               <div>
                 <dt>일시</dt>
-                <dd>1차 12.27(일) 오후 2시 · 2차 1.2(일) 오후 2시</dd>
+                <dd>1차 12.27(일) 오후 2시 · 2차 1.2(토) 오후 2시</dd>
               </div>
               <div>
                 <dt>대상</dt>
@@ -117,7 +117,11 @@ export default function JaesuSeminar1227Page() {
       <section className="ev-sec">
         <div className="ev-wrap ev-body-grid">
           <div className="ev-body-main">
-            {/* 포스터가 나오면 여기에 <figure className="ev-poster"> 를 넣으세요 (/jaesu-seminar 참고) */}
+            <figure className="ev-poster">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/poster-jaesu-1227.jpg" alt={`${hero.short} 안내 포스터 — RE:START · 1차 12.27(일) · 2차 1.2(토) 오후 2시`}
+                   loading="lazy" decoding="async" />
+            </figure>
 
             <div className="ev-block">
               <h2 className="ev-h2">설명회 안내</h2>
@@ -230,7 +234,7 @@ export default function JaesuSeminar1227Page() {
       {/* 모바일 하단 고정 버튼 */}
       <div className="ev-fixcta">
         <span className="ev-fixcta-info">
-          <b>12.27(일) · 1.2(일)</b>
+          <b>12.27(일) · 1.2(토)</b>
           <em>오후 2시 · 1차 · 2차</em>
         </span>
         {CLOSED ? (
