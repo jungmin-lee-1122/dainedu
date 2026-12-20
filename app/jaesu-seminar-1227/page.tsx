@@ -119,7 +119,7 @@ export default function JaesuSeminar1227Page() {
           <div className="ev-body-main">
             <figure className="ev-poster">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/poster-jaesu-1227.jpg" alt={`${hero.short} 안내 포스터 — RE:START · 1차 12.27(일) · 2차 1.2(토) 오후 2시`}
+              <img src="/poster-jaesu-1227.jpg?v=2" alt={`${hero.short} 안내 포스터 — RE:START · 1차 12.27(일) · 2차 1.2(토) 오후 2시`}
                    loading="lazy" decoding="async" />
             </figure>
 

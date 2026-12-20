@@ -89,7 +89,7 @@ export const landingMarkup = `
                바꾸려면 아래 슬라이드의 이미지 경로만 고치세요.
                링크를 걸 때는 <div class="dn-poster-sl"> 를 <a href="..."> 로 바꾸면 됩니다. -->
           <div class="dn-poster dn-poster-roll" id="dnPosterRoll">
-            <a class="dn-poster-sl is-on" href="/jaesu-seminar-1227"><picture><source media="(max-width:900px)" srcset="/poster-jaesu-1227-m.jpg"/><img src="/poster-jaesu-1227.jpg" alt="2028 재수선행반 설명회 — 재도전의 시작, RE:START · 1차 12월 27일(일) · 2차 1월 2일(토) 오후 2시"/></picture></a>
+            <a class="dn-poster-sl is-on" href="/jaesu-seminar-1227"><picture><source media="(max-width:900px)" srcset="/poster-jaesu-1227-m.jpg?v=2"/><img src="/poster-jaesu-1227.jpg?v=2" alt="2028 재수선행반 설명회 — 재도전의 시작, RE:START · 1차 12월 27일(일) · 2차 1월 2일(토) 오후 2시"/></picture></a>
             <a class="dn-poster-sl" href="/jaesu-2028"><picture><source media="(max-width:900px)" srcset="/poster-jaesu-m.jpg"/><img src="/poster-jaesu.jpg" alt="2028 재수선행반 — 다시 시작하는 공부, 이번에는 더 분명하게 · 개강일자 2027.01.04(월) · 기본기 보완 · 1:1 수학 책임담임 · 학습·생활 관리"/></picture></a>
             <a class="dn-poster-sl" href="/pre-winter"><picture><source media="(max-width:900px)" srcset="/poster-pre-go1-m.jpg"/><img src="/poster-pre-go1.jpg" alt="예비고1을 위한 PRE WINTER SCHOOL — 다인에듀 동탄점"/></picture></a>
             <a class="dn-poster-sl" href="/pre-winter"><picture><source media="(max-width:900px)" srcset="/poster-pre-go23-m.jpg"/><img src="/poster-pre-go23.jpg" alt="수능실전 딥다이브 수학특강 — 예비 고2·고3"/></picture></a>
