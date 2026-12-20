@@ -6,6 +6,12 @@
 
 /** 1) 메인 롤링 배너 (탭 + 자동재생) */
 export const heroSlides = [
+  {
+    tab: "2027 윈터스쿨",
+    img: "/porta/hero-2.png",
+    href: "/winter",
+    alt: "2027 WINTER SCHOOL — 승부를 바꾸는 겨울, 시작부터 다르게",
+  },
 
   /* 2027 특별 입시설명회 배너는 잠시 내려두었습니다.
      다시 올리려면 아래 주석을 풀어주세요.
@@ -29,12 +35,7 @@ export const heroSlides = [
     href: "/pre-winter",
     alt: "수능실전 딥다이브 수학특강 — 2026.12.12(토) ~ 2027.1.2(토) · 매주 토요일 총 4회 · 대수 · 미적분Ⅰ",
   },
-  {
-    tab: "2027 윈터스쿨",
-    img: "/porta/hero-2.png",
-    href: "/winter",
-    alt: "2027 WINTER SCHOOL — 승부를 바꾸는 겨울, 시작부터 다르게",
-  },
+
 ];
 
 /** 2) 중간 프로모 배너 (여러 장 흐르는 슬라이더) */
