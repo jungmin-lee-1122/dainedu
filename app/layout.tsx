@@ -8,7 +8,7 @@ import { Suspense } from "react";
 export const metadata: Metadata = {
   title: "다인에듀 동탄점",
   description:
-    "다인에듀와 함께, 이제 동탄이 입시의 중심입니다. N수 · 고등 전 과정 운영 | 2027 윈터스쿨 모집 중",
+    "동탄 재수학원 · 고등관 다인에듀 — 재수종합 · 독학재수 · 2028 재수선행반, 고등 전 과정 운영 | 2027 윈터스쿨 모집 중",
   metadataBase: new URL("https://dainedu.co.kr"),
   openGraph: {
     type: "website",
